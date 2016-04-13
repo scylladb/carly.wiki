@@ -5,7 +5,7 @@ in order to test its performance under various network failure scenarios.
 
 ## CAVEAT EMPTOR
 
-Carly is still in its early stages. Things are in the best condition that they can be.
+Carly is still in its early stages. Things are not in the best condition that they can be.
 
 ## History
 
