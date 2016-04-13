@@ -9,7 +9,7 @@ Carly is still in its early stages. Things are in the best condition that they c
 
 ## History
 
-At first stage, We adapted the tests from [Cassandra's Jepsen](https://github.com/riptano/jepsen) clone into our [own](https://github.com/scylladb/jepsen), and Carly represents an attempt to make the separation between Jepsen, Cassandra and Scylla code more orderly and easy to follow.
+At first, we adapted the tests from [Cassandra's Jepsen](https://github.com/riptano/jepsen) clone into our [own](https://github.com/scylladb/jepsen), and Carly represents an attempt to make the separation between Jepsen, Cassandra and Scylla code more orderly and easy to follow.
 
 ## Initial Setup and Sanity Check
 
