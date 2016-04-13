@@ -211,3 +211,7 @@ in order to run the `cassandra.batch-test/batch-isolate-node` test, or you can
 in order to run all tests in the cassandra.batch-test namespace.
 
 The tests themselves are located in the `test/cassandra` directory.
+
+## Current State of Carly
+
+Currently, Carly is dependant on the AWS image to work properly, as there are all sorts of issues with the particular changes to Jepsen done previously. In the future, we might exert more effort to separate these dependencies better.
