@@ -1,6 +1,6 @@
 # Carly - Testing ScyllaDB Using Jepsen
 
-Carly is a Clojure project designed to run [Jepsen](https://github.com/aphyr/jepsen) tests on [Scylla](https://github.com/scylladb/scylla), 
+Carly is a Clojure project designed to run [Jepsen](https://github.com/aphyr/jepsen) tests on [Scylla](https://github.com/scylladb/scylla),
 in order to test its performance under various network failure scenarios.
 
 ## CAVEAT EMPTOR
@@ -36,7 +36,7 @@ The image comes with five running Fedora 22 containers, you can see them like so
 to run tests, go to the `~/work/carly_git/carly` directory. A quick sanity check test is the `null-test`, which you can run like so
 
     $ lein test :only  cassandra.core-test/null-test
-    
+
 You should see output similar to this:
 
     (WARN ignoring checkouts directory /home/ubuntu/work/carly_git/carly/checkouts/jepsen/checkouts/knossos as it does not contain a project.clj file.)
@@ -142,6 +142,20 @@ If this worked, your setup is probably OK.
 
 ## Brief Overview of How the Setup Works and How to Change Things
 
+### Using LXD Containers
+
+The default setup run the Scylla nodes on LXD containers. We already saw how to list the running containers. If you wish to remove a container (e.g. the `isaac` container)
+
+    $ lxc stop isaac
+    $ lxc delete isaac
+
+To create a new container
+
+    $ lxc launch f22ssh newton
+
+Here, `f22ssh` is the name of an image the new container, `newton` will be based upon (specifically, `f22ssh` is a Fedora 22 installation with and `ssh` server and the public key corresponding to `private_key_rsa` above, so it's ready for use).
+
+### How Carly Knows about Scylla Nodes
 Carly's configuration includes the following:
 
 * what type of nodes are we using (e.g. Debian/Ubuntu/Fedora)
@@ -158,8 +172,8 @@ All this information is located in the `src/carly/setups.clj` file. Here it is:
 
 (def SETUPS
   {
-    :fedora22rpms 
-    { 
+    :fedora22rpms
+    {
       :nodes (core/lxd-containers-ips)
       :ssh   {:username "root" :strict-host-key-checking false :private-key-path "private_key_rsa"}
       :db    (scylla.distributions.fedora22rpms/factory "https://s3.amazonaws.com/downloads.scylladb.com/rpm/unstable/fedora/master/149/scylla.repo")
@@ -170,7 +184,15 @@ All this information is located in the `src/carly/setups.clj` file. Here it is:
 ```
 
 So, the `nodes` are obtained automatically from `lxd`. This means that if you
-want more nodes, just add more containers. The `ssh` key details the
+want more nodes, just add more containers. You *could*, however, specify
+
+```clojure
+   {
+    :nodes [:10.0.3.15 :10.0.3.16] ; any custom list of IPs as clojure keywords
+   }
+```
+
+The `ssh` key details the
 credentials to access the nodes, the private key path is relative to where you
 run `lein test` from.
 
