@@ -187,9 +187,9 @@ So, the `nodes` are obtained automatically from `lxd`. This means that if you
 want more nodes, just add more containers. You *could*, however, specify
 
 ```clojure
-   {
+   
     :nodes [:10.0.3.15 :10.0.3.16] ; any custom list of IPs as clojure keywords
-   }
+   
 ```
 
 The `ssh` key details the
