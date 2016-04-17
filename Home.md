@@ -33,7 +33,12 @@ The image comes with five running Fedora 22 containers, you can see them like so
     +----------+---------+-------------------+------+------------+-----------+
 
 
-to run tests, go to the `~/work/carly_git/carly` directory. A quick sanity check test is the `null-test`, which you can run like so
+to run tests, go to the `~/work/carly_git/carly` directory. First, pull any updates:
+
+    $ git pull
+
+
+Now, a quick sanity check test is the `null-test`, which you can run like so
 
     $ lein test :only  cassandra.core-test/null-test
 
