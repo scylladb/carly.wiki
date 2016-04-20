@@ -13,7 +13,7 @@ At first, we adapted the tests from [Cassandra's Jepsen](https://github.com/ript
 
 ## Initial Setup and Sanity Check
 
-Use the AWS image _ami-93699ff3_ and launch a `c4.8xlarge` instance. This image has two volumes, one for the root file system and an additional, large (`250G`) volume for running `scylla` servers in [lxd](https://linuxcontainers.org/lxd/getting-started-cli) containers.
+Use the AWS image _ami-b9b544d9_ (Oregon) and launch a `c4.8xlarge` instance. This image has two volumes, one for the root file system and an additional, large (`250G`) volume for running `scylla` servers in [lxd](https://linuxcontainers.org/lxd/getting-started-cli) containers.
 
 The image comes with five running Fedora 22 containers, you can see them like so:
 
