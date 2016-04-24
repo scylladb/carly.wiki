@@ -168,13 +168,9 @@ Carly's configuration includes the following:
 * root access credentials
 * further parameters, depending on the node type (e.g. a repository to install `scylla` from)
 
-All this information is located in the `src/carly/setups.clj` file. Here it is:
+Preprepared setups can be found in the `src/carly/setups.clj` file. Here are the important bits from this file:
 
 ```clojure
-(ns carly.setups
-  (:require [carly.core :as core]
-            [scylla.distributions.fedora22rpms]))
-
 (def SETUPS
   {
     :fedora22rpms
@@ -185,16 +181,15 @@ All this information is located in the `src/carly/setups.clj` file. Here it is:
     }
   })
 
-(def default (SETUPS :fedora22rpms))
+(def default
+    (SETUPS :fedora22rpms))
 ```
 
 So, the `nodes` are obtained automatically from `lxd`. This means that if you
 want more nodes, just add more containers. You *could*, however, specify
 
 ```clojure
-   
     :nodes [:10.0.3.15 :10.0.3.16] ; any custom list of IPs as clojure keywords
-   
 ```
 
 The `ssh` key details the
@@ -202,6 +197,31 @@ credentials to access the nodes, the private key path is relative to where you
 run `lein test` from.
 
 The last line make the `:fedora22rpms` setup the one actually used. As you can see this setup includes information about the repository to install Scylla packages from.
+
+### Running You Own Setup
+
+The `src/carly/setups.clj` file has preconfigured setups and is part of the Carly repository. What if you want to change it a bit, e.g. use a different repository for the RPMs?
+
+In fact, when Carly starts, it loads a file called `setup.clj` - if this file exists. So, to customize the setup, create a `setup.clj` file in the `carly/` folder (i.e. where carly's `project.clj` file is located). Here is an example:
+
+
+```clojure
+(def repo-url "https://s3.amazonaws.com/downloads.scylladb.com/rpm/unstable/fedora/master/165/scylla.repo")
+
+(def default
+  (merge (SETUPS :fedora22rpms)
+         {
+           :db (scylla.distributions.fedora22rpms/factory repo-url)
+           :debug { :url repo-url }
+         }))
+```
+
+This uses the `:fedora22rpms` setup, only augmenting it to use a different repository:
+
+    INFO  carly.setups - default test setup: {:nodes [:10.0.3.150 :10.0.3.47 :10.0.3.51 :10.0.3.68 :10.0.3.95], :ssh {:username root, :strict-host-key-checking false, :private-key-path private_k
+    ey_rsa}, :db #object[scylla.distributions.fedora22rpms$factory$reify__5305 0xac417a2 scylla.distributions.fedora22rpms$factory$reify__5305@ac417a2], :cassandra-stress-executable /home/ubuntu
+    /work/scylla-tools-java/tools/bin/cassandra-stress, :debug {:url https://s3.amazonaws.com/downloads.scylladb.com/rpm/unstable/fedora/master/165/scylla.repo}}
+
 
 ## Running More Tests
 
@@ -216,6 +236,11 @@ in order to run the `cassandra.batch-test/batch-isolate-node` test, or you can
 in order to run all tests in the cassandra.batch-test namespace.
 
 The tests themselves are located in the `test/cassandra` directory.
+
+## Running All Current Tests
+This command will run all tests that are known to have passed:
+
+    $ lein test cassandra.batch-test cassandra.collections.map-test cassandra.collections.set-test
 
 ## Current State of Carly
 
