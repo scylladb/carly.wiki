@@ -13,7 +13,7 @@ At first, we adapted the tests from [Cassandra's Jepsen](https://github.com/ript
 
 ## Initial Setup and Sanity Check
 
-Use the AWS image _ami-ae5faece_ (Oregon) and launch a `c4.8xlarge` instance. This image has two volumes, one for the root file system and an additional, large (`250G`) volume for running `scylla` servers in [lxd](https://linuxcontainers.org/lxd/getting-started-cli) containers.
+Use the AWS image _ami-1628c97b_ (N. Virginia) and launch a `c4.8xlarge` instance. This image has two volumes, one for the root file system and an additional, large (`250G`) volume for running `scylla` servers in [lxd](https://linuxcontainers.org/lxd/getting-started-cli) containers.
 
 The image comes with five running Fedora 22 containers, you can see them like so:
 
@@ -231,7 +231,7 @@ The `lein` tool lets you run either a single test, or tests belonging to a names
 
 in order to run the `cassandra.batch-test/batch-isolate-node` test, or you can
 
-    $ lein test :only  cassandra.batch-test
+    $ lein test :batch
 
 in order to run all tests in the cassandra.batch-test namespace.
 
@@ -240,7 +240,7 @@ The tests themselves are located in the `test/cassandra` directory.
 ## Running All Current Tests
 This command will run all tests that are known to have passed:
 
-    $ lein test cassandra.batch-test cassandra.collections.map-test cassandra.collections.set-test
+    $ lein test :batch :map :set
 
 ## Current State of Carly
 
