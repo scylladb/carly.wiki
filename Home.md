@@ -242,6 +242,10 @@ This command will run all tests that are known to have passed:
 
     $ lein test :batch :map :set
 
+## Producing JUnit output format
+
+You can have JUnit style reports if you run `lein test2junit` instead of `lein test` everywhere.
+
 ## Current State of Carly
 
 Currently, Carly is dependant on the AWS image to work properly, as there are all sorts of issues with the particular changes to Jepsen done previously. In the future, we might exert more effort to separate these dependencies better.
