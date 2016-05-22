@@ -40,7 +40,7 @@ to run tests, go to the `~/work/carly_git/carly` directory. First, pull any upda
 
 Now, a quick sanity check test is the `null-test`, which you can run like so
 
-    $ lein test :only  cassandra.core-test/null-test
+    $ lein test :sanity
 
 You should see output similar to this:
 
