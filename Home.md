@@ -235,6 +235,8 @@ You should see output similar to this:
 
 If this worked, your setup is probably OK. The sanity test has a `happy` checker, that doesn't really check anything, and also the `verify-scylla-lives` checker - that verifies that none of the scylla instances crashed during the test.
 
+Of course, when running any test other that `:sanity`, real checkers will be used.
+
 ## Running More Tests
 
 Running all of the tests takes quite a bit of time. You can have a shorter run if you run one test from each test namespace using:
