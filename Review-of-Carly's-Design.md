@@ -34,12 +34,21 @@ part of the repository.  Inside you will find a Clojure project that contains
 both the tests and supporting code. There are a few namespaces in the `src/`
 directory.
 
-### Namespace: cassandra
+### Namespace: cassandra and cassandra.core-test
 
 This namespace contains code used by the tests in `test/' and is taken from
 Datastax, with slight modifications. The modifications were needed so that the
 tests will be able to run against more general setups than originally allowd by
 the Datastax code (e.g. docker containers).
+
+The prototype for all tests comes from two places: 
+
+1. The function `cassandra.core/cassandra-test` defined in
+   `cassandra/core.clj`, which is in turn used by lots of other more
+   specialiezed functions (e.g `batch-set-test` which defines the prototype for
+   batch tests, uses this function).
+
+2. The function `core-test/run-test!`, which is used in all of the `deftest` definitions throught the `test/` subtree.
 
 ### Namespace: carly
 
@@ -101,3 +110,31 @@ The setup that actually runs is returned by the `default` function, defined in t
 ```
 
 That is, it tries to load such a file, and silently ignores it if it doesn't exist.
+
+#### docker.clj
+
+If you look at `test/cassandra/core_test.clj` you will find the line
+
+```clojure
+(use-fixtures :each carly.docker/setup!)
+```
+
+This tells leiningen's test system to run the `carly.docker/setup!` function before each test. This function is simple enough to quote here:
+
+
+```clojure
+(defn setup!
+  [test]
+  (destroy-containers!)
+  (build-containers! HOW-MANY "haarcuba/scylla_systemd")
+  (Thread/sleep 5000)
+  (test))
+```
+
+In short, it sets up new shiny docker containers for our tests. There is an overlap of juristictions here with the `DB` protocol that has setup and teardown functionality, but I found this is the most convinient way to do it (since some information must be known before `DB` can run, such as the node IP address).
+
+The rest of `docker.clj` has functions that serve the `setup!` function, no need to elaborate on them here. The one exception is the `setup-ssh!` function which is worth explaining. Jepsen works via `ssh`. Therefore some setup is needed to provide `ssh` access to the containers. Keys are generated once when setting up carly. 
+
+    $ make generate-keys
+    
+The Makefile's `from_scratch` target depends on `generate-keys`, so this step is rarely needed.  After this is done, the `setup-ssh!` function puts the proper keys into place in the newly formed containers.
