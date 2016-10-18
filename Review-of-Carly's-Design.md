@@ -94,8 +94,10 @@ is needed by some tests and this is the way to configure it.
 
 The setup that actually runs is returned by the `default` function, defined in this file. The user can override this by putting a `setup.clj` file in Carly's project directory (i.e. the directory where you run `lein test` from). `setups.clj` has the following code to load it:
 
-    (try
-      (load-file "setup.clj")
-      (catch java.io.FileNotFoundException e))
+```clojure
+(try
+  (load-file "setup.clj")
+  (catch java.io.FileNotFoundException e))
+```
 
 That is, it tries to load such a file, and silently ignores it if it doesn't exist.
