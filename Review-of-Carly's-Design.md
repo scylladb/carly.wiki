@@ -131,10 +131,32 @@ This tells leiningen's test system to run the `carly.docker/setup!` function bef
   (test))
 ```
 
-In short, it sets up new shiny docker containers for our tests. There is an overlap of juristictions here with the `DB` protocol that has setup and teardown functionality, but I found this is the most convinient way to do it (since some information must be known before `DB` can run, such as the node IP address).
+In short, it sets up new shiny docker containers for our tests. There is an
+overlap of juristictions here with the `DB` protocol that has setup and
+teardown functionality, but I found this is the most convinient way to do it
+(since some information must be known before `DB` can run, such as the node IP
+address).
 
-The rest of `docker.clj` has functions that serve the `setup!` function, no need to elaborate on them here. The one exception is the `setup-ssh!` function which is worth explaining. Jepsen works via `ssh`. Therefore some setup is needed to provide `ssh` access to the containers. Keys are generated once when setting up carly. 
+The rest of `docker.clj` has functions that serve the `setup!` function, no
+need to elaborate on them here. The one exception is the `setup-ssh!` function
+which is worth explaining. Jepsen works via `ssh`. Therefore some setup is
+needed to provide `ssh` access to the containers. Keys are generated once when
+setting up carly. 
 
     $ make generate-keys
     
-The Makefile's `from_scratch` target depends on `generate-keys`, so this step is rarely needed.  After this is done, the `setup-ssh!` function puts the proper keys into place in the newly formed containers.
+The Makefile's `from_scratch` target depends on `generate-keys`, so this step
+is rarely needed.  After this is done, the `setup-ssh!` function puts the
+proper keys into place in the newly formed containers.
+
+#### hacks.clj
+
+This file contains dirty ugly hacks into Jepsen. When I needed to make changes into the Jepsen code, I made a hack here instead. A good example is the line
+
+```clojure
+(hack 'jepsen.store 'path path-use-test-metadata-for-test-name)
+```
+
+This replaces `jepsen.store/path` with `path-use-test-metadata-for-test-name`. This hack was needed to change the name pattern used by Jepsen when saving logs. Originally it used the `:name` key from the test object. While this is sensible, the way Datastax defined `:name` resulted in a string that had no clear connection to the name used in the `deftest` macro that actually defined the test. This was annoying and made the conneciton between tests and their logs hard to follow. This hack remedies the situation.
+
+Hacks, by their nature are hard to follow. I tried to put them all into one place to help.
