@@ -72,14 +72,14 @@ Let's go over the important ones.
 
 The `setups.clj` file defines the various setups that Carly can use. Let's take a look at a typical *setup*:
 
-    ```clojure
-        {
-         :nodes (docker/container-ips)
-         :ssh   {:username "root" :strict-host-key-checking false :private-key-path "private_key_rsa"}
-         :db    (scylla.distributions.centos7docker/factory "http://downloads.scylladb.com/rpm/unstable/centos/master/latest/scylla.repo")
-         :cassandra-stress-executable (str (System/getenv "HOME") "/scylla-tools-java/tools/bin/cassandra-stress")
-        }))
-    ```
+```clojure
+{
+ :nodes (docker/container-ips)
+ :ssh   {:username "root" :strict-host-key-checking false :private-key-path "private_key_rsa"}
+ :db    (scylla.distributions.centos7docker/factory "http://downloads.scylladb.com/rpm/unstable/centos/master/latest/scylla.repo")
+ :cassandra-stress-executable (str (System/getenv "HOME") "/scylla-tools-java/tools/bin/cassandra-stress")
+}
+```
 
 A *setup* therefore includes the `:nodes`, which are the ip addresses of the
 nodes that Jepsen will run against, in this example, they come from the
