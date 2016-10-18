@@ -65,7 +65,12 @@ and changes will not be mixed in with Jepsen's core code (which we take from
     ├── setups.clj
     └── utility.clj
 
-Let's go over the important ones. The `setups.clj` file defines the various setups that Carly can use. Let's take a look at a typical *setup*:
+Let's go over the important ones. 
+
+
+#### setups.clj
+
+The `setups.clj` file defines the various setups that Carly can use. Let's take a look at a typical *setup*:
 
     ```clojure
         {
@@ -86,3 +91,11 @@ on the nodes specified by `:nodes`.
 
 The `:cassandra-stress-executable` is the path to the `cassandra-stress` tool, this
 is needed by some tests and this is the way to configure it.
+
+The setup that actually runs is returned by the `default` function, defined in this file. The user can override this by putting a `setup.clj` file in Carly's project directory (i.e. the directory where you run `lein test` from). `setups.clj` has the following code to load it:
+
+    (try
+      (load-file "setup.clj")
+      (catch java.io.FileNotFoundException e))
+
+That is, it tries to load such a file, and silently ignores it if it doesn't exist.
