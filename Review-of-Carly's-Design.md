@@ -160,3 +160,11 @@ This file contains dirty ugly hacks into Jepsen. When I needed to make changes i
 This replaces `jepsen.store/path` with `path-use-test-metadata-for-test-name`. This hack was needed to change the name pattern used by Jepsen when saving logs. Originally it used the `:name` key from the test object. While this is sensible, the way Datastax defined `:name` resulted in a string that had no clear connection to the name used in the `deftest` macro that actually defined the test. This was annoying and made the conneciton between tests and their logs hard to follow. This hack remedies the situation.
 
 Hacks, by their nature are hard to follow. I tried to put them all into one place to help.
+
+### Namespace: scylla
+
+This namespace has everything to do with scylla specifically. It defines the functions needed to setup and teardown scylla instance nodes. E.g., `scylla.checkers` implements Jepsen "checker" objects to check various aspects of scylla [currently there's only one such checker, the `verify-scylla-lives` checker].
+
+The `scylla.distributions` namespace contains various implementations of the Jepseon `DB` protocol, in different settings. The most updated distribution is `centos7docker`. They also implement the `scylla.instance/Instace` protocol, that specifies how Scylla is stopped and started on a particular type of instance, where are Scylla's logs, what is the package manager, etc.
+
+Since recent development was on the `centos7docker` platform, it may be that the other ones are broken.
